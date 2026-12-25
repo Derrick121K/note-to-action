@@ -21,7 +21,7 @@ Groq's API is called by the Node server, not by browser JavaScript. The default 
 - The server validates the JSON and limits note size, output size and concurrent model requests. It removes actions lacking source evidence and unsupported owner/date phrases; the human still checks assignment and meaning.
 - The review screen is deliberate: extraction never automatically creates a task. The user can edit or omit proposals. Dates remain blank if absent, and relative dates such as "today" remain literal unless the user confirms a calendar date.
 - The board collects tasks across notes with priority, optional owners/dates, search, status and saved summaries; localStorage keeps the data on this browser. It is not encrypted or synced.
-- Vanilla HTML/CSS/JS keeps the mini-project understandable and portable. Responsive layouts use keyboard-accessible native inputs; no account, backend database or paid hosting is required.
+- Vanilla HTML/CSS/JS keeps the mini-project understandable and portable. A responsive three-step workspace combines capture, editable review and an action board with progress, status badges and search. It uses keyboard-accessible native inputs and respects reduced-motion preferences; no account, backend database or paid hosting is required.
 
 ## Test evidence and acceptance
 

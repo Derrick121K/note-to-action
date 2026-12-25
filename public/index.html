@@ -1,1 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Note to Action</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head><body><header><a href="/" class="brand"><span>✳</span> Note to Action</a><span class="eyebrow">PERSONAL WORKSPACE · AI ORGANISER</span></header><main><section class="hero"><p class="eyebrow">CAPTURE · CLARIFY · COMPLETE</p><h1>From messy notes<br>to a clear next step.</h1><p>AI extracts a concise summary and evidence-backed action items. You decide what gets saved.</p><p id="provider" role="status">Checking AI configuration…</p></section><div class="workspace"><section class="panel"><div class="section-head"><h2>01 / Capture a note</h2><span class="pill">Draft</span></div><label for="sample">Try a fictional sample</label><select id="sample"><option value="">Select sample</option></select><label for="notes">Meeting notes, transcripts or ideas</label><textarea id="notes" maxlength="12000" rows="10" placeholder="Paste messy notes here..."></textarea><small>Keep confidential or personal information out. Analysis sends the note to Groq; the board is stored only in this browser.</small><label><input type="checkbox" id="consent"> I confirm the text is suitable to send to the AI provider.</label><button id="analyze">Analyse note ✨</button><p role="status" id="message"></p></section><section class="panel"><div class="section-head"><h2>02 / Review extraction</h2><span class="pill">Human check</span></div><div id="preview"><p class="muted">Your summary and proposed actions appear here. Nothing is saved automatically.</p></div></section></div><section class="panel board"><div class="section-head"><h2>03 / Action board</h2><button id="clear" class="secondary">Clear local data</button></div><div id="stats" class="stats"></div><div class="filters"><label>Status<select id="filter"><option value="all">All</option><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select></label><label>Sort<select id="sort"><option value="priority">Priority</option><option value="due">Deadline</option><option value="new">Newest</option></select></label><label>Search<input id="search" type="search" placeholder="Task or owner"></label></div><div id="tasks"></div><h3>Saved note summaries</h3><div id="archive"></div></section></main><footer>Mini-project · Note to Action · Review AI output before using it.</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1423">
+  <title>Note to Action — Your AI-powered workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#capture">Skip to workspace</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 6h10l6 6v14H8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18 6v6h6M12 19l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Note<span class="brand-accent"> to </span>Action<small>AI WORKSPACE</small></span></a>
+      <nav aria-label="Workspace"><a href="#capture">Capture</a><a href="#review">Review</a><a href="#board">Action board</a></nav>
+      <div class="local-badge"><span aria-hidden="true"></span> Local workspace</div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> THE INTELLIGENT ORGANISER</p>
+        <h1 id="hero-title">Make every note<br><em>move things forward.</em></h1>
+        <p>Turn meetings, ideas and unstructured notes into a clear summary and a practical action plan. You stay in control of what gets saved.</p>
+        <p id="provider" class="provider" role="status">Checking AI configuration…</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-card note-card"><span class="visual-icon">✎</span><span><strong>Raw ideas</strong><small>Capture without friction</small></span><span class="visual-lines"><i></i><i></i></span></div>
+        <div class="visual-connector"><span>✦</span></div>
+        <div class="float-card action-card"><span class="visual-icon check">✓</span><span><strong>Clear action</strong><small>Review · assign · complete</small></span></div>
+      </div>
+    </section>
+    <div class="workflow" aria-label="Three-step workflow">
+      <a href="#capture"><span>01</span><strong>Capture</strong><small>Write or paste notes</small></a>
+      <a href="#review"><span>02</span><strong>Review</strong><small>Check AI suggestions</small></a>
+      <a href="#board"><span>03</span><strong>Act</strong><small>Track your progress</small></a>
+    </div>
+    <div class="workspace">
+      <section id="capture" class="panel">
+        <div class="section-head"><div><p class="eyebrow">STEP 01</p><h2>Capture a note</h2></div><span class="pill">Editor</span></div>
+        <p class="muted intro">Start from a sample or bring your own unstructured text.</p>
+        <label for="sample">Try a fictional sample</label><select id="sample"><option value="">Select sample</option></select>
+        <div class="label-row"><label for="notes">Meeting notes, transcripts or ideas</label><small id="note-count" aria-hidden="true">0 / 12,000</small></div>
+        <textarea id="notes" maxlength="12000" rows="10" placeholder="Example: Aisha will send the draft by Friday. We need to review the budget…" aria-describedby="privacy"></textarea>
+        <aside class="privacy" id="privacy"><span aria-hidden="true">ⓘ</span><small>Keep confidential and personal information out. Analysis sends the note to Groq; saved notes and tasks stay in this browser.</small></aside>
+        <label class="consent-row"><input type="checkbox" id="consent"><span>I confirm the text is suitable to send to the AI provider.</span></label>
+        <button id="analyze" class="primary">Analyse note <span aria-hidden="true">✦</span></button>
+        <p role="status" id="message" class="message"></p>
+      </section>
+      <section id="review" class="panel">
+        <div class="section-head"><div><p class="eyebrow">STEP 02</p><h2>Review extraction</h2></div><span class="pill violet">Human check</span></div>
+        <p class="muted intro">Edit the summary, verify evidence and choose which actions to keep.</p>
+        <div id="preview" aria-live="polite"><div class="empty-state"><div class="empty-icon" aria-hidden="true">✦</div><h3>Ready when you are</h3><p>Your summary and proposed actions will appear here after analysis.</p><small>Nothing is saved automatically.</small></div></div>
+      </section>
+    </div>
+    <section class="panel board" id="board">
+      <div class="section-head"><div><p class="eyebrow">STEP 03 · YOUR WORK</p><h2>Action board</h2><p class="muted intro">Turn reviewed actions into measurable progress.</p></div><button id="clear" class="secondary quiet">Clear local data</button></div>
+      <div id="stats" class="stats"></div>
+      <div class="progress-card"><div><strong>Completion progress</strong><span id="progress-label">0 of 0 completed</span></div><progress id="progress" max="1" value="0" aria-label="Completed actions"></progress></div>
+      <div class="board-toolbar">
+        <h3>All actions <span id="task-count" class="count">0</span></h3>
+        <div class="filters"><label>Search<input id="search" type="search" placeholder="Task or owner"></label><label>Status<select id="filter"><option value="all">All statuses</option><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select></label><label>Sort<select id="sort"><option value="priority">Priority</option><option value="due">Deadline</option><option value="new">Newest</option></select></label></div>
+      </div>
+      <div id="tasks" class="task-list"></div>
+      <div class="archive-heading"><h3>Saved note summaries <span id="archive-count" class="count">0</span></h3><p class="muted">Your reviewed notes, in one place.</p></div>
+      <div id="archive" class="archive-list"></div>
+    </section>
+  </main>
+  <footer class="shell"><span>Note to Action · Built for thoughtful productivity</span><span>AI assisted. Human reviewed.</span></footer>
+</body>
+</html>

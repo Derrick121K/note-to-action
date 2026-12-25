@@ -22,7 +22,13 @@ try{
  await page.locator('#notes').fill('A new draft kept while saving the older reviewed extraction.');
  await page.getByRole('button',{name:'Save reviewed note'}).click();
  assert.equal(await page.locator('#notes').inputValue(),'A new draft kept while saving the older reviewed extraction.');
- await page.getByRole('heading',{name:'Send draft'}).waitFor();await page.getByRole('button',{name:'Mark done'}).click();
+ await page.getByRole('heading',{name:'Send draft'}).waitFor();
+ await page.getByRole('button',{name:'Start task'}).click();
+ await page.locator('#filter').selectOption('doing');
+ assert.equal(await page.locator('#task-count').textContent(),'1');
+ await page.getByRole('button',{name:'Mark done'}).click();
+ assert.equal(await page.locator('#progress-label').textContent(),'1 of 1 completed');
+ await page.locator('#filter').selectOption('all');
  await page.reload();await page.getByRole('button',{name:'Reopen'}).waitFor();
  assert.equal(await page.locator('body').evaluate(el=>el.scrollWidth<=innerWidth),true);
  console.log('PASS: mock extraction, review, save, complete, reload persistence, mobile viewport.');
